@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pathan Zaheer Khan — QA Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0A0A0A;
+    --bg2: #111111;
+    --bg3: #161616;
+    --card: #1A1A1A;
+    --border: rgba(255,255,255,0.07);
+    --accent: #C6FF4E;
+    --accent2: #A8E63C;
+    --text: #F0EFE9;
+    --muted: #6B6B6B;
+    --muted2: #9A9A9A;
+    --white: #FFFFFF;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Space Grotesk', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 60px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted2);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    font-size: 13px;
+    font-family: var(--mono);
+    color: var(--bg);
+    background: var(--accent);
+    border: none;
+    padding: 10px 22px;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent2); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(198,255,78,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(198,255,78,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  .hero-title {
+    font-size: clamp(56px, 8vw, 120px);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin-bottom: 48px;
+  }
+  .hero-title .outline {
+    -webkit-text-stroke: 1px rgba(240,239,233,0.25);
+    color: transparent;
+  }
+  .hero-title .accent { color: var(--accent); }
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid var(--border);
+    padding-top: 32px;
+  }
+  .hero-desc {
+    max-width: 420px;
+    font-size: 15px;
+    color: var(--muted2);
+    line-height: 1.7;
+  }
+  .hero-stats {
+    display: flex; gap: 48px;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    font-family: var(--mono); font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+    background: var(--bg2);
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    white-space: nowrap;
+    animation: marquee 24s linear infinite;
+  }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .marquee-item {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0 40px;
+    display: inline-flex; align-items: center; gap: 16px;
+  }
+  .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+
+  /* SECTION BASE */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 60px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 80px;
+  }
+  h2.section-title {
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 16px;
+  }
+
+  /* ABOUT */
+  .about { background: var(--bg); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 60px;
+  }
+  .about-bio {
+    font-size: 16px;
+    color: var(--muted2);
+    line-height: 1.8;
+  }
+  .about-bio strong { color: var(--text); font-weight: 500; }
+  .about-bio p + p { margin-top: 20px; }
+  .about-details { display: flex; flex-direction: column; gap: 0; }
+  .detail-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .detail-row:first-child { border-top: 1px solid var(--border); }
+  .detail-key { color: var(--muted); letter-spacing: 0.04em; font-family: var(--mono); font-size: 12px; }
+  .detail-val { color: var(--text); font-weight: 500; }
+  .badge-accent {
+    background: rgba(198,255,78,0.1);
+    color: var(--accent);
+    padding: 3px 10px;
+    font-size: 12px;
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+  }
+
+  /* SKILLS */
+  .skills-section { background: var(--bg2); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+    background: var(--border);
+  }
+  .skill-card {
+    background: var(--card);
+    padding: 40px 36px;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .skill-card:hover { background: #202020; }
+  .skill-card-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 28px;
+  }
+  .skill-card-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: var(--accent);
+    display: block;
+  }
+  .skill-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted2);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    letter-spacing: 0.03em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .skill-card:hover .skill-tag {
+    border-color: rgba(198,255,78,0.2);
+    color: var(--accent);
+  }
+
+  /* EXPERIENCE */
+  .experience { background: var(--bg); }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 60px;
+    padding: 48px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:first-of-type { border-top: 1px solid var(--border); }
+  .exp-meta { padding-top: 4px; }
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .exp-type {
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+  .exp-role {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .exp-company {
+    font-size: 14px;
+    color: var(--muted2);
+    margin-bottom: 24px;
+  }
+  .exp-points { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .exp-points li {
+    font-size: 14px;
+    color: var(--muted2);
+    line-height: 1.6;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .exp-points li::before {
+    content: '→';
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 12px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  /* PROJECT */
+  .project-section { background: var(--bg2); }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 48px;
+    margin-top: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+  .project-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 32px;
+  }
+  .project-title { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .project-tech {
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .tech-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 4px 12px;
+    letter-spacing: 0.04em;
+  }
+  .project-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .feature-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    font-size: 14px; color: var(--muted2); line-height: 1.6;
+  }
+  .feature-item::before {
+    content: '✓';
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .project-impact {
+    display: flex; gap: 40px;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .impact-stat { }
+  .impact-num {
+    font-family: var(--mono);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+  .impact-desc { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+
+  /* EDUCATION */
+  .education { background: var(--bg); }
+  .edu-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 40px;
+    padding: 48px;
+    border: 1px solid var(--border);
+    margin-top: 60px;
+    transition: border-color 0.2s;
+  }
+  .edu-card:hover { border-color: rgba(198,255,78,0.2); }
+  .edu-degree { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .edu-school { font-size: 15px; color: var(--muted2); margin-bottom: 20px; }
+  .edu-cgpa {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    border: 1px solid rgba(198,255,78,0.2);
+    padding: 6px 16px;
+  }
+  .edu-year {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+    text-align: right;
+  }
+  .mentor-strip {
+    margin-top: 24px;
+    padding: 24px 48px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-top: none;
+    display: flex; gap: 20px; align-items: center;
+  }
+  .mentor-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--border);
+    padding: 4px 12px;
+    white-space: nowrap;
+  }
+  .mentor-text { font-size: 14px; color: var(--muted2); }
+
+  /* CONTACT */
+  .contact {
+    background: var(--bg2);
+    text-align: center;
+  }
+  .contact-title {
+    font-size: clamp(40px, 5.5vw, 80px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0 auto 48px;
+    max-width: 700px;
+  }
+  .contact-title .outline-big {
+    -webkit-text-stroke: 1px rgba(240,239,233,0.2);
+    color: transparent;
+  }
+  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 14px 28px;
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .contact-link.primary {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+  .contact-link.primary:hover { background: var(--accent2); border-color: var(--accent2); color: var(--bg); }
+
+  /* FOOTER */
+  footer {
+    padding: 28px 60px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-left {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .footer-right {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 24px 60px; }
+    .hero-bottom { flex-direction: column; gap: 28px; align-items: flex-start; }
+    .hero-stats { gap: 28px; }
+    section { padding: 60px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 16px; }
+    .project-features { grid-template-columns: 1fr; }
+    .project-top { flex-direction: column; gap: 16px; }
+    .edu-card { grid-template-columns: 1fr; }
+    .mentor-strip { padding: 20px 24px; flex-direction: column; align-items: flex-start; }
+    footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+    .scroll-line { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">ZK.qa</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="mailto:zaheerkhanp439@gmail.com">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-eyebrow">Playwright Automation QA Engineer</div>
+  <h1 class="hero-title">
+    Pathan<br>
+    <span class="outline">Zaheer</span><br>
+    <span class="accent">Khan.</span>
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      Building robust automation frameworks that catch bugs before they reach production — turning test coverage into confidence.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">50+</span>
+        <span class="stat-label">Bugs Found</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">40%</span>
+        <span class="stat-label">Faster Execution</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">8.6</span>
+        <span class="stat-label">CGPA</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>Playwright</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>TypeScript</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Page Object Model</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>JIRA</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Allure Reports</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Parallel Execution</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>API Testing</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Agile / Scrum</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Zephyr</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Regression Testing</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item"><span class="marquee-dot"></span>Playwright</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>TypeScript</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Page Object Model</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>JIRA</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Allure Reports</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Parallel Execution</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>API Testing</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Agile / Scrum</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Zephyr</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Regression Testing</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">Quality is not<br>an act, it's a<br><em style="font-style:normal;color:var(--accent)">habit.</em></h2>
+  <div class="about-grid">
+    <div class="about-bio">
+      <p>I'm a <strong>Playwright Automation QA Engineer</strong> with hands-on experience building scalable test frameworks from the ground up. I specialize in transforming manual testing efforts into reliable automated pipelines that ship confidence with every release.</p>
+      <p>Currently a <strong>QA Intern (Remote)</strong>, I've built full end-to-end frameworks using TypeScript + Page Object Model, implemented parallel execution that cut test run times by 40%, and uncovered 50+ critical bugs across web and mobile (iOS & Android) platforms.</p>
+      <p>I thrive in <strong>Agile teams</strong>, bridging the gap between developers and product — logging, tracking, and closing the loop on defects before they ever reach users.</p>
+    </div>
+    <div class="about-details">
+      <div class="detail-row">
+        <span class="detail-key">Status</span>
+        <span class="badge-accent">Available for Work</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Location</span>
+        <span class="detail-val">Hyderabad, India</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Email</span>
+        <span class="detail-val">zaheerkhanp439@gmail.com</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Phone</span>
+        <span class="detail-val">+91 6305523478</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">LinkedIn</span>
+        <span class="detail-val" style="color:var(--accent);font-size:13px">zaheer-khan-p-4a580b21a</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Education</span>
+        <span class="detail-val">B.Tech CSE — KL University</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-label">Technical Skills</div>
+  <h2 class="section-title">Tools &amp; stack</h2>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-card-num">01</div>
+      <span class="skill-card-icon">⚡</span>
+      <h3>Automation Testing</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Playwright</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">Page Object Model</span>
+        <span class="skill-tag">Parallel Execution</span>
+        <span class="skill-tag">Allure Reports</span>
+        <span class="skill-tag">HTML Reports</span>
+        <span class="skill-tag">Screenshots &amp; Videos</span>
+        <span class="skill-tag">Trace Viewer</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-num">02</div>
+      <span class="skill-card-icon">🔬</span>
+      <h3>Manual Testing</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Smoke Testing</span>
+        <span class="skill-tag">Functional Testing</span>
+        <span class="skill-tag">Regression Testing</span>
+        <span class="skill-tag">Integration Testing</span>
+        <span class="skill-tag">System Testing</span>
+        <span class="skill-tag">ADHOC Testing</span>
+        <span class="skill-tag">Compatibility</span>
+        <span class="skill-tag">SDLC / STLC</span>
+        <span class="skill-tag">Defect Life Cycle</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-num">03</div>
+      <span class="skill-card-icon">📋</span>
+      <h3>Tools &amp; Process</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">JIRA</span>
+        <span class="skill-tag">Zephyr</span>
+        <span class="skill-tag">Agile / Scrum</span>
+        <span class="skill-tag">Sprint Planning</span>
+        <span class="skill-tag">Daily Standups</span>
+        <span class="skill-tag">Retrospectives</span>
+        <span class="skill-tag">Test Plans</span>
+        <span class="skill-tag">Test Case Design</span>
+        <span class="skill-tag">Bug Reporting</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-label">Work Experience</div>
+  <h2 class="section-title">Where I've<br>made an impact</h2>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <span class="exp-date">Oct 2025 — Present</span>
+      <span class="exp-type">Remote · Intern</span>
+    </div>
+    <div>
+      <h3 class="exp-role">QA Engineer Intern</h3>
+      <p class="exp-company">Remote Position</p>
+      <ul class="exp-points">
+        <li>Developed and maintained Playwright automation scripts for UI regression, smoke, and end-to-end flows.</li>
+        <li>Created a modular, scalable automation framework with Page Object Model and reusable utilities.</li>
+        <li>Automated key workflows: login, product catalogue, cart operations, payment flows, and order management.</li>
+        <li>Implemented parallel execution to reduce test execution time by 40%.</li>
+        <li>Logged and tracked issues in JIRA; improved defect leakage metrics through early bug detection.</li>
+        <li>Created detailed bug reports in JIRA and managed test cycles in Zephyr.</li>
+        <li>Actively participated in Agile ceremonies and contributed to faster sprint deliveries.</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- PROJECT -->
+<section class="project-section" id="projects">
+  <div class="section-label">Featured Project</div>
+  <h2 class="section-title">What I've built</h2>
+
+  <div class="project-card">
+    <div class="project-top">
+      <h3 class="project-title">Playwright Automation Framework</h3>
+      <div class="project-tech">
+        <span class="tech-pill">TypeScript</span>
+        <span class="tech-pill">Playwright</span>
+        <span class="tech-pill">POM</span>
+      </div>
+    </div>
+    <p style="font-size:15px;color:var(--muted2);line-height:1.7;max-width:680px">
+      A complete, production-grade test automation framework built from scratch — covering web, API, and mobile (iOS &amp; Android) platforms. Designed for maintainability, scalability, and zero flaky tests.
+    </p>
+    <div class="project-features">
+      <div class="feature-item">Modular Page Object Model architecture with reusable utilities and helpers</div>
+      <div class="feature-item">Allure &amp; HTML reporting with full trace, screenshot &amp; video artifacts</div>
+      <div class="feature-item">Automated flows: login, product search, filters, cart, payments, APIs</div>
+      <div class="feature-item">Multi-environment configs and parallel test execution pipelines</div>
+      <div class="feature-item">Flaky test debugging with trace viewer and slow-motion replay</div>
+      <div class="feature-item">Cross-platform coverage: web, iOS, and Android mobile testing</div>
+    </div>
+    <div class="project-impact">
+      <div class="impact-stat">
+        <span class="impact-num">50+</span>
+        <span class="impact-desc">Critical &amp; Major Bugs Found</span>
+      </div>
+      <div class="impact-stat">
+        <span class="impact-num">40%</span>
+        <span class="impact-desc">Reduction in Test Run Time</span>
+      </div>
+      <div class="impact-stat">
+        <span class="impact-num">3</span>
+        <span class="impact-desc">Platforms Covered (Web / iOS / Android)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <div class="section-label">Education</div>
+  <h2 class="section-title">Academic<br>foundation</h2>
+
+  <div class="edu-card">
+    <div>
+      <h3 class="edu-degree">Bachelor of Technology (Honors)</h3>
+      <p class="edu-school">Computer Science &amp; Engineering — KL University</p>
+      <span class="edu-cgpa">CGPA: 8.6 / 10</span>
+    </div>
+    <div class="edu-year">
+      Aug 2020<br>— May 2024
+    </div>
+  </div>
+  <div class="mentor-strip">
+    <span class="mentor-tag">Co-curricular</span>
+    <p class="mentor-text">Student Peer Mentor at KL University (Jul 2022 – Jan 2024) — guided peers toward consistent learning habits and academic excellence.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label" style="justify-content:center">Let's Work Together</div>
+  <h2 class="contact-title">
+    Ready to ship<br>
+    <span class="outline-big">bug-free</span><br>
+    software?
+  </h2>
+  <div class="contact-links">
+    <a class="contact-link primary" href="mailto:zaheerkhanp439@gmail.com">
+      ✉ zaheerkhanp439@gmail.com
+    </a>
+    <a class="contact-link" href="tel:+916305523478">
+      ☎ +91 6305523478
+    </a>
+    <a class="contact-link" href="https://linkedin.com/in/zaheer-khan-p-4a580b21a" target="_blank" rel="noopener">
+      ⟶ LinkedIn Profile
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-left">© 2026 Pathan Zaheer Khan · QA Engineer</span>
+  <span class="footer-right" style="font-family:var(--mono);font-size:11px;letter-spacing:0.06em">PLAYWRIGHT · TYPESCRIPT · POM</span>
+</footer>
+
+</body>
+</html>
